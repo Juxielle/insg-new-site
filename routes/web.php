@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActualiteController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EvenementController;
 use App\Http\Controllers\FormationController;
@@ -16,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 
 // Accueil
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/assistant/message', [ChatbotController::class, 'respond'])
+    ->middleware('throttle:30,1')
+    ->name('chatbot.respond');
 
 // Pages Institutionnelles
 Route::get('/a-propos', [PageController::class, 'about'])->name('about');
@@ -24,9 +28,15 @@ Route::get('/campus', [PageController::class, 'campus'])->name('campus');
 Route::get('/notre-campus', function () { return redirect()->route('campus', [], 301); });
 Route::get('/vie-associative', [PageController::class, 'vieAssociative'])->name('vie-associative');
 Route::get('/admissions', [PageController::class, 'admissions'])->name('admissions');
+Route::get('/concours', [PageController::class, 'concours'])->name('concours.index');
+Route::get('/annonces-concours', [PageController::class, 'annoncesConcours'])->name('concours.annonces');
+Route::get('/concours/resultats', [PageController::class, 'resultatsConcours'])->name('concours.resultats');
+Route::post('/concours/resultats/recherche', [PageController::class, 'chercherResultatConcours'])
+    ->middleware('throttle:5,1')
+    ->name('concours.resultats.recherche');
 Route::get('/entreprises-et-partenaires', [PageController::class, 'entreprises'])->name('entreprises');
 Route::get('/entreprises', function () { return redirect()->route('entreprises', [], 301); });
-Route::get('/partenaires', function () { return redirect()->route('entreprises', [], 301); });
+Route::get('/partenaires', [PageController::class, 'partenaires'])->name('partenaires');
 
 // Incubateur
 Route::get('/incubateur', fn () => redirect()->route('incubateur.page', 'projets'))->name('incubateur.index');

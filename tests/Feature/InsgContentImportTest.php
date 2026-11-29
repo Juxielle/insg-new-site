@@ -41,6 +41,7 @@ class InsgContentImportTest extends TestCase
             '/entrepreneuriat-innovation' => 'Structurer le projet',
             '/bibliotheque-numerique' => 'Collections spécialisées',
             '/entreprises-et-partenaires' => 'Metodik Audit',
+            '/partenaires' => 'Metodik Audit',
         ] as $url => $text) {
             $response = $this->get($url);
             $response->assertOk();

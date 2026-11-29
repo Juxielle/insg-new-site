@@ -4,6 +4,8 @@
  * Fully responsive: desktop mega-menus, mobile off-canvas drawer, hero carousel, dropdowns, back-to-top.
  */
 
+const desktopNavigation = window.matchMedia('(min-width: 72em)');
+
 document.addEventListener('DOMContentLoaded', function () {
     // 1. Safe mocks for CMS global variables
     window.orejime = window.orejime || {
@@ -61,7 +63,7 @@ function initHeaderToggles() {
         let hoverTimeout;
 
         const openDropdown = () => {
-            if (window.innerWidth >= 800) {
+            if (desktopNavigation.matches) {
                 clearTimeout(hoverTimeout);
                 closeAllHeaderDropdowns();
                 closeAllMegaMenus();
@@ -73,7 +75,7 @@ function initHeaderToggles() {
         };
 
         const closeDropdown = () => {
-            if (window.innerWidth >= 800) {
+            if (desktopNavigation.matches) {
                 hoverTimeout = setTimeout(() => {
                     btn.classList.remove('active');
                     targetEl.classList.remove('active');
@@ -153,7 +155,7 @@ function initMegaMenu() {
 
         // Desktop hover behavior
         item.addEventListener('mouseenter', function () {
-            if (window.innerWidth >= 800) {
+            if (desktopNavigation.matches) {
                 clearTimeout(hoverTimeout);
                 closeAllHeaderDropdowns();
                 closeAllMegaMenus();
@@ -164,7 +166,7 @@ function initMegaMenu() {
         });
 
         item.addEventListener('mouseleave', function () {
-            if (window.innerWidth >= 800) {
+            if (desktopNavigation.matches) {
                 hoverTimeout = setTimeout(() => {
                     item.classList.remove('open');
                     button.classList.remove('active');
@@ -182,7 +184,7 @@ function initMegaMenu() {
             e.preventDefault();
             const isOpen = megaMenu.classList.contains('active');
 
-            if (window.innerWidth >= 800) {
+            if (desktopNavigation.matches) {
                 closeAllHeaderDropdowns();
                 closeAllMegaMenus();
                 if (!isOpen) {

@@ -27,6 +27,30 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}?v={{ filemtime(public_path('assets/css/custom.css')) }}">
 
     <style>
+        #floating-flag {
+            position: fixed;
+            bottom: 90px;
+            right: 28px;
+            z-index: 150;
+            width: 60px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+        }
+
+        #floating-flag img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 640px) {
+            #floating-flag {
+                display: none;
+            }
+        }
+
         /* Flash message alerts */
         .insg-flash-container {
             max-width: 1200px;
@@ -55,6 +79,7 @@
     </style>
 
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/chatbot.css') }}">
 
     <script type="text/javascript">var html = document.getElementsByTagName('html')[0]; html.className = html.className.replace('no-js', 'js');</script>
 </head>
@@ -84,9 +109,13 @@
     @yield('content')
 
     @include('partials.footer')
+    <div id="floating-flag">
+        <img src="{{ asset('assets/images/drapeau-gab.gif') }}" alt="Drapeau gabonais animé">
+    </div>
+    @include('partials.chatbot')
 
     <!-- Scripts -->
-    <script src="{{ asset('assets/js/main.js') }}"></script>
+    <script src="{{ asset('assets/js/main.js') }}?v={{ filemtime(public_path('assets/js/main.js')) }}"></script>
     @stack('scripts')
 </body>
 </html>

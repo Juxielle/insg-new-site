@@ -8,6 +8,10 @@ use App\Models\Partenaire;
 use App\Models\Statistique;
 use App\Support\StaticPageLayout;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
@@ -44,6 +48,89 @@ class PageController extends Controller
     public function admissions()
     {
         return view('pages.admissions');
+    }
+
+    public function concours()
+    {
+        return view('pages.concours', ['section' => 'index', 'title' => 'Concours d’entrée']);
+    }
+
+    public function annoncesConcours()
+    {
+        $source = json_decode(file_get_contents(resource_path('content/insg-source.json')), true, 512, JSON_THROW_ON_ERROR);
+        $annonces = collect($source['announcements'])
+            ->filter(fn (array $annonce) => $annonce['published_at'] <= now()->toDateTimeString())
+            ->sortByDesc('published_at');
+
+        return view('pages.concours', [
+            'section' => 'annonces',
+            'title' => 'Annonces officielles',
+            'annonces' => $annonces,
+        ]);
+    }
+
+    public function resultatsConcours()
+    {
+        return $this->pageResultatsConcours();
+    }
+
+    public function chercherResultatConcours(Request $request)
+    {
+        $validator = Validator::make($request->only('registration_number', 'verification_code'), [
+            'registration_number' => ['required', 'string', 'max:50'],
+            'verification_code' => ['required', 'string', 'min:8', 'max:72', 'alpha_num:ascii'],
+        ]);
+
+        if ($validator->fails()) {
+            return $this->pageResultatsConcours(erreur: 'Saisissez votre matricule et votre code confidentiel (au moins 8 lettres ou chiffres).');
+        }
+
+        $data = $validator->validated();
+        $resultat = DB::table('resultats_concours')
+            ->where('matricule', Str::upper($data['registration_number']))
+            ->first();
+
+        $hash = $resultat?->code_hash ?? '$2y$12$AGgSxxuugpEnNprbAL1Cte.m44WnI7hyLhVwsukT9eWjJ9kIwk6cO';
+        if (Hash::driver('bcrypt')->check($data['verification_code'], $hash) && $resultat) {
+            return $this->pageResultatsConcours(resultat: $resultat);
+        }
+
+        return $this->pageResultatsConcours(erreur: 'Aucun résultat trouvé pour ce matricule et ce code confidentiel.');
+    }
+
+    private function pageResultatsConcours(?object $resultat = null, ?string $erreur = null)
+    {
+        return response()->view('pages.concours', [
+            'section' => 'resultats',
+            'title' => 'Résultats des concours',
+            'resultat' => $resultat,
+            'erreur' => $erreur,
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function partenaires()
+    {
+        $source = json_decode(file_get_contents(resource_path('content/insg-source.json')), true);
+        $localLogos = [
+            'ugb' => 'assets/images/partners/ugb.png',
+            'bgfi' => 'assets/images/partners/bgfi.png',
+        ];
+        $logos = Partenaire::query()->whereNotNull('logo')->pluck('logo', 'slug');
+        $sectors = collect($source['partners'])->where('active', 1)->map(function (array $partner) use ($logos, $localLogos) {
+            $slug = Str::slug($partner['name']);
+            $logo = $logos->get($slug === 'bgfi' ? 'bgfi-bank' : $slug);
+
+            if ($slug !== 'bgfi' && $logo === $localLogos['bgfi']) {
+                $logo = null;
+            }
+
+            $partner['logo'] = $logo ?: ($localLogos[$slug] ?? null);
+            $partner['initials'] = Str::upper(Str::substr($partner['name'], 0, 2));
+
+            return $partner;
+        })->groupBy('category');
+
+        return view('pages.partenaires', compact('sectors'));
     }
 
     public function entreprises()

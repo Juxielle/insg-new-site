@@ -11,6 +11,7 @@
                     <li><a href="{{ route('campus') }}">Campus Principal (Libreville)</a></li>
                     <li><a href="{{ route('formations.index', ['level' => 'Master']) }}">Pôle Masters &amp; Recherche</a></li>
                     <li><a href="{{ route('entreprises') }}">Incubateur des Métiers &amp; Entrepreneuriat</a></li>
+                    <li><a href="{{ route('contact') }}">Contact</a></li>
                 </ul>
             </div>
 
@@ -34,7 +35,9 @@
                                 <li class="plan-site_lvl2"><a href="{{ route('formations.index', ['level' => 'Licence']) }}">Licences Professionnelles</a></li>
                                 <li class="plan-site_lvl2"><a href="{{ route('formations.index', ['level' => 'Master']) }}">Masters Spécialisés</a></li>
                                 <li class="plan-site_lvl2"><a href="{{ route('formations.index', ['level' => 'BTS']) }}">Brevet de Technicien Supérieur</a></li>
-                                <li class="plan-site_lvl2"><a href="{{ route('admissions') }}">Concours d'entrée &amp; Inscriptions</a></li>
+                                <li class="plan-site_lvl2"><a href="{{ route('admissions') }}">Admissions et inscriptions</a></li>
+                                <li class="plan-site_lvl2"><a href="{{ route('concours.index') }}">Concours d’entrée</a></li>
+                                <li class="plan-site_lvl2"><a href="{{ route('concours.resultats') }}">Résultats des concours</a></li>
                             </ul>
                         </li>
                     </ul>

@@ -141,6 +141,17 @@
                             --></div>
                         </div>
 
+                        <section class="insg-concours-home scrollable-section" data-section-title="Concours">
+                            <div>
+                                <h2>Concours d’entrée</h2>
+                                <p>Les résultats des deux tours de la session de juin 2026 sont disponibles.</p>
+                            </div>
+                            <div class="insg-concours-home__links">
+                                <a class="button" href="{{ route('concours.resultats') }}">Consulter les résultats</a>
+                                <a class="lien_interne" href="{{ route('concours.annonces') }}">Annonces officielles</a>
+                            </div>
+                        </section>
+
                         {{-- Agenda & Actualités Row --}}
                         <div class="layout__simple-grid__row layout__simple-grid__row-4 scrollable-section" data-section-title="Actualités">
                             <div class="layout__simple-grid__row_wrapper clearfix"><!--

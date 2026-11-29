@@ -129,11 +129,18 @@
 
 @media screen and (max-width: 49.99em) {
     .insg-static-page:not(.insg-portal-page) #contenu-encadres {
+        box-sizing: border-box;
+        width: 100%;
+        margin-inline: 0;
         row-gap: 2rem;
     }
 
     .insg-static-page:not(.insg-portal-page) #encadres {
         margin-top: 2rem;
+    }
+
+    #page :is(h1, h2, h3, p, .col_mobile) {
+        overflow-wrap: anywhere;
     }
 }
 
@@ -177,6 +184,87 @@
 #page.insg-formations-page .paragraphe__contenu--4 li strong {
     font-family: inherit;
     font-weight: 400;
+}
+
+#page .insg-partner-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+#page .insg-partner-list > li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .5rem;
+    padding-left: 0;
+}
+
+#page .insg-partner-list > li::before {
+    content: none;
+}
+
+#page .insg-partner-mark {
+    box-sizing: border-box;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 40px;
+    margin: 0;
+    object-fit: contain;
+}
+
+#page .insg-partner-mark--initials {
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background: #eff0f6;
+    color: #252750;
+    font-family: gothambold, sans-serif;
+}
+
+#page .insg-concours-home {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid #f8d12d;
+    background: #eff0f6;
+    color: #252750;
+}
+
+#page .insg-concours-home h2,
+#page .insg-concours-home p {
+    margin: 0;
+}
+
+#page .insg-concours-home__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+}
+
+#page .insg-concours-form {
+    display: grid;
+    gap: .65rem;
+    max-width: 28rem;
+    margin: 1.25rem 0;
+}
+
+#page .insg-concours-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: .65rem .85rem;
+    border: 1px solid #a1a4bb;
+    background: #fff;
+    color: #252750;
+    font: inherit;
+}
+
+#page .insg-concours-form button {
+    justify-self: start;
 }
 
 @media screen and (max-width: 49.99em) {
@@ -228,7 +316,7 @@ body > header {
     margin: 0 !important;
 }
 
-@media screen and (min-width: 50em) {
+@media screen and (min-width: 72em) {
     /* Homepage and pages without bandeau: compact 134px header */
     body.ficheaccueil > header,
     body > header:not(.has_bandeau) {
@@ -1098,9 +1186,9 @@ body > header {
 }
 
 /* ==========================================================================
-   1B. HEADER & NAVIGATION (MOBILE & TABLET: < 50em / < 800px)
+   1B. HEADER & NAVIGATION (MOBILE & TABLET)
    ========================================================================== */
-@media screen and (max-width: 49.99em) {
+@media screen and (width < 72em) {
     body > header {
         position: relative !important;
         z-index: 1000 !important;
@@ -1410,7 +1498,9 @@ body > header {
         left: 0 !important;
         width: 280px !important;
         max-width: 85vw !important;
-        height: 100vh !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        visibility: hidden !important;
         background: #292727 !important;
         z-index: 99999 !important;
         overflow-y: auto !important;
@@ -1424,6 +1514,7 @@ body > header {
     }
 
     body.show-menu #menu_principal {
+        visibility: visible !important;
         transform: translateX(0) !important;
         box-shadow: 4px 0 24px rgba(0, 0, 0, 0.55) !important;
     }
@@ -1772,8 +1863,18 @@ body > header #versions .header_toogle__libelle.active::after {
     background: #ffffff !important;
 }
 
+@media screen and (width < 72em) {
+    #zone_navigation {
+        margin-top: 0 !important;
+    }
+
+    #zone_navigation::after {
+        content: none !important;
+    }
+}
+
 /* Subpages with banner: position zone_navigation over bottom edge of hero image */
-@media screen and (min-width: 50em) {
+@media screen and (min-width: 72em) {
     header.has_bandeau ~ #page #zone_navigation,
     header.has_bandeau ~ main #zone_navigation,
     body:not(.ficheaccueil) header.has_bandeau ~ #page #zone_navigation,
@@ -1783,7 +1884,6 @@ body > header #versions .header_toogle__libelle.active::after {
         margin-top: -4.429rem !important;
         position: relative !important;
         z-index: 25 !important;
-        height: 4.429rem !important;
         min-height: 4.429rem !important;
         box-sizing: content-box !important;
     }
@@ -1942,28 +2042,24 @@ header:not(.has_bandeau) + main #zone_navigation {
 
 /* Breadcrumbs (fil d'ariane) matching Lyon 3 typography and chevron alignment */
 #fil_ariane {
-    display: inline-flex !important;
-    align-items: center !important;
+    display: inline-block !important;
     vertical-align: top !important;
-    height: 4.429rem !important;
-    line-height: 4.429rem !important;
+    line-height: 1.5 !important;
     margin: 0 0 0 2rem !important;
-    padding: 0 !important;
+    padding: 1.4rem 0 !important;
     font-family: "gothambook", sans-serif !important;
     font-size: 13.5px !important;
     color: #1e1213 !important;
     max-width: 65% !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
 }
 
 #fil_ariane a {
     color: #1e1213 !important;
     text-decoration: none !important;
     font-size: 13.5px !important;
-    display: inline-flex !important;
-    align-items: center !important;
+    display: inline !important;
 }
 
 #fil_ariane a:hover {
@@ -1974,8 +2070,7 @@ header:not(.has_bandeau) + main #zone_navigation {
 #fil_ariane span {
     color: #666666 !important;
     font-size: 13.5px !important;
-    display: inline-flex !important;
-    align-items: center !important;
+    display: inline !important;
 }
 
 #fil_ariane a::before,
@@ -1992,6 +2087,32 @@ header:not(.has_bandeau) + main #zone_navigation {
 #fil_ariane a:first-child::before,
 #fil_ariane span:first-child::before {
     display: none !important;
+}
+
+@media screen and (max-width: 49.99em) {
+    #fil_ariane {
+        max-width: calc(100% - 9rem) !important;
+        margin-left: .75rem !important;
+        padding-block: .85rem !important;
+    }
+}
+
+#page .extension-agenda fieldset,
+#page .extension-agenda .agenda-fieldset__item {
+    min-inline-size: 0;
+}
+
+#page .extension-agenda .agenda-select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+}
+
+@media screen and (max-width: 49.99em) {
+    #page .extension-agenda .extension-agenda__navigation p > span {
+        display: block;
+        position: static;
+    }
 }
 
 /* Actions fiche (print, share) matching Lyon 3 positioning and styling */
@@ -2537,6 +2658,26 @@ section.scroller ul.autoslider:hover {
     animation-play-state: paused;
 }
 
+@media screen and (width < 72em), (prefers-reduced-motion: reduce) {
+    section.scroller ul.autoslider {
+        width: 100%;
+        box-sizing: border-box;
+        overflow-x: auto;
+        animation: none;
+    }
+
+    section.scroller > .slider-control {
+        display: none;
+    }
+}
+
+.galerie_bloc_wrapper a,
+.galerie_bloc_wrapper a strong,
+.galerie_bloc_wrapper a span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 section.scroller ul.autoslider li {
     flex: 0 0 130px;
     width: 130px;
@@ -2688,6 +2829,10 @@ section.scroller ul.autoslider li a img {
 
 #pied_page .plan-site_col > li {
     width: auto;
+}
+
+#pied_page .plan-site_lvl2 + .plan-site_lvl2 {
+    margin-top: 0.5rem;
 }
 
 .footer_ligne2 {

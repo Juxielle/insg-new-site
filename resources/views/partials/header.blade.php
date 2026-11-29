@@ -1,4 +1,5 @@
-<header class="{{ Route::is('home') ? '' : 'has_bandeau' }} scrollable-section" data-section-title="Haut de page">
+@php($hasBanner = !Route::is('home') && empty($isLandingPage))
+<header class="{{ $hasBanner ? 'has_bandeau' : '' }} scrollable-section" data-section-title="Haut de page">
    <div class="header_cols clearfix"><!--
 	   --><div class="header_col1">
 	    	
@@ -369,7 +370,7 @@
 	    	</div><!--
 	     --><div class="header_col2__ligne2"><!--
 		     --><div id="menu" role="navigation" aria-expanded="false">
-			        <button class="menu__toggle" data-toggle="body" data-toggle-class="show-menu" aria-label="Menu principal">
+			        <button class="menu__toggle" type="button" aria-label="Menu principal" aria-controls="menu_principal" aria-expanded="false">
 			            <span class="icon- open-menu">menu</span>
 			            <span class="icon- close-menu">close</span>
 			        </button>
@@ -1586,6 +1587,15 @@
         
             
              
+                --><a class="libelle link type_rubrique_0001" href="{{ route('concours.index') }}">Concours d’entrée</a><!--
+        --></li><!--
+        --><li class="menu__level__item item__level--2 menu__level__item--first-column"><!--
+                --><a class="libelle link type_rubrique_0001" href="{{ route('concours.annonces') }}">Annonces officielles</a><!--
+        --></li><!--
+        --><li class="menu__level__item item__level--2 menu__level__item--first-column"><!--
+                --><a class="libelle link type_rubrique_0001" href="{{ route('concours.resultats') }}">Résultats des concours</a><!--
+        --></li><!--
+        --><li class="menu__level__item item__level--2 menu__level__item--first-column"><!--
                 --><a class="libelle link type_rubrique_0001" href="/etudiant-etranger" aria-expanded="false">Étudiant étranger</a><!--
             
             
@@ -3534,6 +3544,9 @@ Ouverte à tout public sans condition d'âge ni de diplôme
             
              
                 --><a class="libelle link type_rubrique_0001" href="/marches-publics" aria-expanded="false">Marchés Publics</a><!--
+        --></li><!--
+        --><li class="menu__level__item item__level--1 menu__level__item--last-column"><!--
+                --><a class="libelle link type_rubrique_0001" href="{{ route('partenaires') }}" @if(Route::is('partenaires')) aria-current="page" @endif>Partenaires</a><!--
             
             
             
@@ -6007,7 +6020,7 @@ le podcast de l'Institut</a>
 	-->
 
 
-			        <div class="menu__overlay" data-toggle="body" data-toggle-class="show-menu"></div>
+			        <div class="menu__overlay"></div>
 			        <div class="separateur"></div>
 			    </div><!--
 			    
@@ -6041,7 +6054,7 @@ le podcast de l'Institut</a>
 	    --></div><!--
 	 --></div><!--
  --></div>
-    @if(!Route::is('home'))
+    @if($hasBanner)
         <div id="bandeau" style="@yield('bandeau_style', 'background-image: url(' . asset(\App\Support\PhotoLibrary::forContext(request()->path())) . '); background-color: #1f234b;')"></div>
     @endif
 </header>

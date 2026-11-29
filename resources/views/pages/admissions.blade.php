@@ -34,6 +34,7 @@
                     <h2 class="encadre__titre--2">À consulter</h2>
                     <div class="encadre_contenu encadre__contenu--2 toolbox">
                         ► <a href="{{ route('formations.index') }}" class="lien_interne">Toutes les offres de formations</a><br>
+                        ► <a href="{{ route('concours.index') }}" class="lien_interne">Concours d’entrée et résultats</a><br>
                         ► <a href="/calendrier-orientation-et-insertion-professionnelle" class="lien_interne">Calendrier des concours</a><br>
                         ► <a href="/alternance" class="lien_interne">Formation continue &amp; Alternance</a>
                     </div><!-- .encadre_contenu -->

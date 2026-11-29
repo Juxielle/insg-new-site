@@ -8,11 +8,11 @@
         $rubric = 'incubateur';
     } elseif (Route::is('about') || in_array($currentPath, ['a-propos', 'histoire', 'gouvernance', 'organisation', 'chiffres-cles', 'grands-projets', 'fondation', 'textes-statutaires', 'conseils', 'arretes', 'equipe-presidentielle'])) {
         $rubric = 'institut';
-    } elseif (Route::is('formations.*') || Route::is('admissions') || in_array($currentPath, ['formations', 'admissions', 'candidater-et-s-inscrire', 'alternance', 'orientation-insertion-professionnelle'])) {
+    } elseif (Route::is('formations.*', 'admissions', 'concours.*') || in_array($currentPath, ['formations', 'admissions', 'candidater-et-s-inscrire', 'alternance', 'orientation-insertion-professionnelle'])) {
         $rubric = 'formations';
     } elseif (Route::is('campus') || Route::is('vie-associative') || in_array($currentPath, ['campus', 'vie-associative', 'culture-1', 'sport-1', 'sante-social', 'restauration', 'transports', 'logement'])) {
         $rubric = 'campus';
-    } elseif (Route::is('entreprises') || in_array($currentPath, ['entreprises', 'entreprises-et-partenaires', 'former-ses-collaborateurs', 'recruter-ses-collaborateurs', 'verser-la-taxe-dapprentissage', 'marches-publics'])) {
+    } elseif (Route::is('entreprises', 'partenaires') || in_array($currentPath, ['entreprises', 'entreprises-et-partenaires', 'former-ses-collaborateurs', 'recruter-ses-collaborateurs', 'verser-la-taxe-dapprentissage', 'marches-publics'])) {
         $rubric = 'entreprises';
     } elseif (Route::is('actualites.*') || Route::is('evenements.*') || in_array($currentPath, ['actualites', 'evenements', 'projet-detablissement-2021-2026'])) {
         $rubric = 'actualites';
@@ -43,6 +43,9 @@
                 <li class="{{ $currentPath === 'textes-statutaires' ? 'menu_secondaire-actif' : '' }}"><a href="/textes-statutaires" class="type_rubrique_0001">Textes statutaires</a></li>
                 <li class="{{ Route::is('actualites.*') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('actualites.index') }}" class="type_rubrique_0001">Actualités</a></li>
             @elseif($rubric === 'formations')
+                <li class="{{ Route::is('concours.index') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('concours.index') }}" class="type_rubrique_0001">Concours d’entrée</a></li>
+                <li class="{{ Route::is('concours.annonces') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('concours.annonces') }}" class="type_rubrique_0001">Annonces officielles</a></li>
+                <li class="{{ Route::is('concours.resultats') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('concours.resultats') }}" class="type_rubrique_0001">Résultats des concours</a></li>
                 <li class="{{ Route::is('formations.index') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('formations.index') }}" class="type_rubrique_0001">Nos formations</a></li>
                 <li class="{{ Route::is('admissions') || $currentPath === 'admissions' || $currentPath === 'candidater-et-s-inscrire' ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('admissions') }}" class="type_rubrique_0001">Candidater et s'inscrire</a></li>
                 <li class="{{ $currentPath === 'cycle-bts' ? 'menu_secondaire-actif' : '' }}"><a href="/cycle-bts" class="type_rubrique_0001">Cycle BTS Professionnalisant</a></li>
@@ -65,6 +68,7 @@
                 <li class="{{ $currentPath === 'recruter-ses-collaborateurs' ? 'menu_secondaire-actif' : '' }}"><a href="/recruter-ses-collaborateurs" class="type_rubrique_0001">Recruter ses collaborateurs</a></li>
                 <li class="{{ $currentPath === 'verser-la-taxe-dapprentissage' ? 'menu_secondaire-actif' : '' }}"><a href="/verser-la-taxe-dapprentissage" class="type_rubrique_0001">Verser la taxe d'apprentissage</a></li>
                 <li class="{{ $currentPath === 'marches-publics' ? 'menu_secondaire-actif' : '' }}"><a href="/marches-publics" class="type_rubrique_0001">Marchés Publics</a></li>
+                <li class="{{ Route::is('partenaires') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('partenaires') }}" class="type_rubrique_0001">Partenaires</a></li>
             @elseif($rubric === 'actualites')
                 <li class="{{ Route::is('actualites.*') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('actualites.index') }}" class="type_rubrique_0001">Toute l'actualité</a></li>
                 <li class="{{ Route::is('evenements.*') ? 'menu_secondaire-actif' : '' }}"><a href="{{ route('evenements.index') }}" class="type_rubrique_0001">Agenda & Événements</a></li>
