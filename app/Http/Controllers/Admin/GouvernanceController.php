@@ -12,7 +12,7 @@ class GouvernanceController extends Controller
 
     public function index()
     {
-        $membres = Gouvernance::orderBy('order')->orderBy('id')->get();
+        $membres = Gouvernance::orderBy('order')->orderBy('id')->paginate(10)->withQueryString();
         return view('admin.gouvernances.index', compact('membres'));
     }
 

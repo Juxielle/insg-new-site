@@ -22,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \Illuminate\Support\Facades\Gate::define('admin', fn (\App\Models\User $user) => $user->is_admin);
         Paginator::defaultView('vendor.pagination.lyon3');
         Paginator::defaultSimpleView('vendor.pagination.lyon3');
 

@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@insg-gabon.ga'],
             [
                 'name' => 'Direction INSG',
+                'is_admin' => true,
                 'password' => bcrypt('password'),
             ]
         );

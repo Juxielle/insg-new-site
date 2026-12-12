@@ -80,11 +80,7 @@
             </table>
         </div>
 
-        @if($evenements->hasPages())
-            <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--admin-border);">
-                {{ $evenements->links() }}
-            </div>
-        @endif
+        {{ $evenements->onEachSide(1)->links('vendor.pagination.admin') }}
     </div>
 @endsection
 

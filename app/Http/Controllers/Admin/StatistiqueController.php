@@ -10,7 +10,7 @@ class StatistiqueController extends Controller
 {
     public function index()
     {
-        $statistiques = Statistique::orderBy('order')->orderBy('id')->get();
+        $statistiques = Statistique::orderBy('order')->orderBy('id')->paginate(10)->withQueryString();
         return view('admin.statistiques.index', compact('statistiques'));
     }
 

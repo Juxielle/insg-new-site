@@ -26,11 +26,7 @@
                                         @if($closed)
                                             <p><strong>Candidatures closes.</strong></p>
                                         @endif
-                                        @if($annonce['type'] === 'Concours' && $closed)
-                                            <p>Ce concours s’adressait aux titulaires du baccalauréat.</p>
-                                        @else
-                                            <p>{{ $annonce['description'] }}</p>
-                                        @endif
+                                        <p>{{ $annonce['description'] }}</p>
                                         <p>
                                             {{ $annonce['type'] }} · Publié le {{ \Illuminate\Support\Carbon::parse($annonce['published_at'])->format('d/m/Y') }}
                                             @if($annonce['deadline_at'])

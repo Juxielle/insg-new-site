@@ -57,10 +57,8 @@ class PageController extends Controller
 
     public function annoncesConcours()
     {
-        $source = json_decode(file_get_contents(resource_path('content/insg-source.json')), true, 512, JSON_THROW_ON_ERROR);
-        $annonces = collect($source['announcements'])
-            ->filter(fn (array $annonce) => $annonce['published_at'] <= now()->toDateTimeString())
-            ->sortByDesc('published_at');
+        $annonces = DB::table('annonces_concours')->where('published_at', '<=', now())
+            ->orderByDesc('published_at')->get()->map(fn ($annonce) => (array) $annonce);
 
         return view('pages.concours', [
             'section' => 'annonces',

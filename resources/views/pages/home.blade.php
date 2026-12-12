@@ -92,6 +92,9 @@
                                                 @endforelse
                                             </div>
                                             <div class="nav_containter"></div>
+                                            <div class="insg-home-social">
+                                                @include('partials.social-links')
+                                            </div>
                                         </div>
 
                                         <div class="carousellyon3Card_tabs">

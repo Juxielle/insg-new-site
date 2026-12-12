@@ -118,11 +118,7 @@
             </table>
         </div>
 
-        @if($actualites->hasPages())
-            <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--admin-border);">
-                {{ $actualites->links() }}
-            </div>
-        @endif
+        {{ $actualites->onEachSide(1)->links('vendor.pagination.admin') }}
     </div>
 @endsection
 

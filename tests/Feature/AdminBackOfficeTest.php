@@ -71,10 +71,49 @@ class AdminBackOfficeTest extends TestCase
     {
         $response = $this->actingAs($this->adminUser)->get('/admin');
         $response->assertStatus(200);
-        $response->assertSee('Tableau de Bord');
-        $response->assertSee('Slides Carrousel');
+        $response->assertSee('Tableau de bord');
+        $response->assertSee('Carrousel d’accueil');
+        $response->assertSee('Suivi de la scolarité');
+        $response->assertSee('Messages récents');
         $response->assertSee('Actualités');
         $response->assertSee('Formations');
+    }
+
+    public function test_all_admin_lists_show_pagination_even_on_a_single_page(): void
+    {
+        $this->actingAs($this->adminUser);
+
+        foreach (['slides', 'actualites', 'formations', 'evenements', 'statistiques', 'temoignages',
+            'gouvernances', 'infrastructures', 'partenaires', 'messages', 'concours', 'candidatures'] as $section) {
+            $this->get(route('admin.'.$section.'.index'))
+                ->assertOk()
+                ->assertSee('class="admin-pagination"', false);
+        }
+
+        $this->get(route('admin.statistiques.index'))
+            ->assertSee('Page 1 sur 1')
+            ->assertSee('aria-disabled="true">Suivante', false);
+    }
+
+    public function test_admin_slides_list_paginates_and_displays_total(): void
+    {
+        $count = Slide::count();
+        $slide = Slide::firstOrFail();
+
+        foreach (range(1, 11) as $index) {
+            $slide->replicate()->fill(['title' => "Slide pagination {$index}", 'order' => 100 + $index])->save();
+        }
+
+        $this->actingAs($this->adminUser)->get(route('admin.slides.index'))
+            ->assertOk()
+            ->assertSee('Liste des Slides ('.($count + 11).')')
+            ->assertSee('rel="next"', false)
+            ->assertDontSee('Slide pagination 11');
+
+        $this->get(route('admin.slides.index', ['page' => 2]))
+            ->assertOk()
+            ->assertSee('Slide pagination 11')
+            ->assertSee('rel="prev"', false);
     }
 
     public function test_admin_can_manage_slides(): void
@@ -143,7 +182,10 @@ class AdminBackOfficeTest extends TestCase
     public function test_admin_can_manage_formations(): void
     {
         $response = $this->actingAs($this->adminUser)->get('/admin/formations');
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('class="admin-pagination"', false)
+            ->assertSee('aria-current="page"', false)
+            ->assertSee('rel="next"', false);
 
         $response = $this->actingAs($this->adminUser)->post('/admin/formations', [
             'title' => 'Master Test Finance',

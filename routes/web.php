@@ -28,6 +28,8 @@ Route::get('/campus', [PageController::class, 'campus'])->name('campus');
 Route::get('/notre-campus', function () { return redirect()->route('campus', [], 301); });
 Route::get('/vie-associative', [PageController::class, 'vieAssociative'])->name('vie-associative');
 Route::get('/admissions', [PageController::class, 'admissions'])->name('admissions');
+Route::get('/admissions/candidature', [\App\Http\Controllers\CandidatureController::class, 'create'])->name('candidature.create');
+Route::post('/admissions/candidature', [\App\Http\Controllers\CandidatureController::class, 'store'])->middleware('throttle:5,1')->name('candidature.store');
 Route::get('/concours', [PageController::class, 'concours'])->name('concours.index');
 Route::get('/annonces-concours', [PageController::class, 'annoncesConcours'])->name('concours.annonces');
 Route::get('/concours/resultats', [PageController::class, 'resultatsConcours'])->name('concours.resultats');
@@ -70,12 +72,19 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 Route::prefix('admin')->name('admin.')->group(function () {
     // Authentification
     Route::get('/login', [\App\Http\Controllers\Admin\AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [\App\Http\Controllers\Admin\AuthController::class, 'login'])->name('login.post');
+    Route::post('/login', [\App\Http\Controllers\Admin\AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
     Route::post('/logout', [\App\Http\Controllers\Admin\AuthController::class, 'logout'])->name('logout');
 
     // Routes protégées par authentification
-    Route::middleware('auth')->group(function () {
+    Route::middleware(['auth', 'can:admin'])->group(function () {
         Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/concours', [\App\Http\Controllers\Admin\ConcoursController::class, 'index'])->name('concours.index');
+        Route::post('/concours/resultats', [\App\Http\Controllers\Admin\ConcoursController::class, 'import'])->name('concours.import');
+        Route::post('/concours/annonces', [\App\Http\Controllers\Admin\ConcoursController::class, 'save'])->name('concours.annonces.store');
+        Route::put('/concours/annonces/{annonce}', [\App\Http\Controllers\Admin\ConcoursController::class, 'save'])->name('concours.annonces.update');
+        Route::get('/candidatures', [\App\Http\Controllers\CandidatureController::class, 'index'])->name('candidatures.index');
+        Route::get('/candidatures/{candidature}/document', [\App\Http\Controllers\CandidatureController::class, 'download'])->name('candidatures.download');
+        Route::patch('/candidatures/{candidature}', [\App\Http\Controllers\CandidatureController::class, 'update'])->name('candidatures.update');
 
         // Slides Carrousel
         Route::post('/slides/{slide}/toggle', [\App\Http\Controllers\Admin\SlideController::class, 'toggle'])->name('slides.toggle');

@@ -23,7 +23,7 @@
 
     <div class="insg-card">
         <div class="insg-card-header">
-            <h2 class="insg-card-title">Indicateurs institutionnels ({{ $statistiques->count() }})</h2>
+            <h2 class="insg-card-title">Indicateurs institutionnels ({{ $statistiques->total() }})</h2>
         </div>
         <div class="insg-table-wrapper">
             <table class="insg-table">
@@ -93,6 +93,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $statistiques->onEachSide(1)->links('vendor.pagination.admin') }}
     </div>
 @endsection
 

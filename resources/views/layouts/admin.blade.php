@@ -28,17 +28,26 @@
                         <div class="admin-brand-subtitle">Console de Gestion</div>
                     </div>
                 </a>
+                <button type="button" class="admin-sidebar-close" aria-label="Fermer le menu">×</button>
             </div>
 
             <!-- Sidebar Navigation Menu -->
             <nav class="admin-sidebar-nav">
-                <div class="admin-nav-group-title">TABLEAU DE BORD</div>
+                <details class="admin-nav-group" name="admin-menu" @if(Route::is('admin.dashboard')) open @endif>
+                <summary class="admin-nav-group-title">Tableau de bord</summary>
                 <a href="{{ route('admin.dashboard') }}" class="admin-sidebar-link {{ Route::is('admin.dashboard') ? 'active' : '' }}">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                     <span>Vue d'ensemble</span>
                 </a>
 
-                <div class="admin-nav-group-title">CONTENUS DU SITE</div>
+                </details>
+                <details class="admin-nav-group" name="admin-menu" @if(Route::is('admin.concours.*', 'admin.candidatures.*')) open @endif>
+                <summary class="admin-nav-group-title">Scolarité</summary>
+                <a href="{{ route('admin.concours.index') }}" class="admin-sidebar-link {{ Route::is('admin.concours.*') ? 'active' : '' }}">Concours</a>
+                <a href="{{ route('admin.candidatures.index') }}" class="admin-sidebar-link {{ Route::is('admin.candidatures.*') ? 'active' : '' }}">Candidatures</a>
+                </details>
+                <details class="admin-nav-group" name="admin-menu" @if(Route::is('admin.slides.*', 'admin.actualites.*', 'admin.formations.*', 'admin.evenements.*')) open @endif>
+                <summary class="admin-nav-group-title">Contenus du site</summary>
                 <a href="{{ route('admin.slides.index') }}" class="admin-sidebar-link {{ Route::is('admin.slides.*') ? 'active' : '' }}">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>Slides Carrousel</span>
@@ -56,7 +65,9 @@
                     <span>Événements & Agenda</span>
                 </a>
 
-                <div class="admin-nav-group-title">INSTITUTION & CAMPUS</div>
+                </details>
+                <details class="admin-nav-group" name="admin-menu" @if(Route::is('admin.statistiques.*', 'admin.temoignages.*', 'admin.gouvernances.*', 'admin.infrastructures.*', 'admin.partenaires.*')) open @endif>
+                <summary class="admin-nav-group-title">Institution &amp; campus</summary>
                 <a href="{{ route('admin.statistiques.index') }}" class="admin-sidebar-link {{ Route::is('admin.statistiques.*') ? 'active' : '' }}">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     <span>Chiffres Clés</span>
@@ -78,7 +89,9 @@
                     <span>Partenaires</span>
                 </a>
 
-                <div class="admin-nav-group-title">COMMUNICATIONS</div>
+                </details>
+                <details class="admin-nav-group" name="admin-menu" @if(Route::is('admin.messages.*')) open @endif>
+                <summary class="admin-nav-group-title">Communications</summary>
                 <a href="{{ route('admin.messages.index') }}" class="admin-sidebar-link {{ Route::is('admin.messages.*') ? 'active' : '' }}">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     <span>Messages Reçus</span>
@@ -87,6 +100,7 @@
                         <span class="admin-sidebar-badge">{{ $unreadCount }}</span>
                     @endif
                 </a>
+                </details>
             </nav>
 
             <!-- Sidebar User / Footer -->
@@ -108,7 +122,7 @@
             </div>
         </aside>
 
-        <div class="admin-sidebar-backdrop" onclick="document.getElementById('adminSidebar').classList.remove('open');"></div>
+        <div class="admin-sidebar-backdrop" aria-hidden="true"></div>
     @endauth
 
     <!-- Main Content Wrap -->
@@ -117,7 +131,7 @@
         <header class="admin-topbar">
             <div class="admin-topbar-left">
                 @auth
-                    <button type="button" class="admin-sidebar-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('open');" title="Menu vertical">
+                    <button type="button" class="admin-sidebar-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="adminSidebar">
                         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                     <div class="admin-breadcrumb-bar">
@@ -138,7 +152,7 @@
         <!-- Flash notifications -->
         @if(session('success'))
             <div style="max-width: 1400px; width: 100%; margin: 1.25rem auto 0; padding: 0 1.5rem; box-sizing: border-box;">
-                <div class="insg-alert insg-alert--success" style="margin: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
+                <div class="insg-alert insg-alert--success" role="status" style="margin: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
                     <span style="display:flex; align-items:center; gap:0.5rem;">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <strong>Succès :</strong> {{ session('success') }}
@@ -150,7 +164,7 @@
 
         @if(session('error'))
             <div style="max-width: 1400px; width: 100%; margin: 1.25rem auto 0; padding: 0 1.5rem; box-sizing: border-box;">
-                <div class="insg-alert insg-alert--error" style="margin: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
+                <div class="insg-alert insg-alert--error" role="alert" style="margin: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
                     <span style="display:flex; align-items:center; gap:0.5rem;">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                         <strong>Erreur :</strong> {{ session('error') }}
@@ -162,7 +176,7 @@
 
         @if(isset($errors) && $errors->any())
             <div style="max-width: 1400px; width: 100%; margin: 1.25rem auto 0; padding: 0 1.5rem; box-sizing: border-box;">
-                <div class="insg-alert insg-alert--error" style="margin: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06); flex-direction: column; align-items: flex-start;">
+                <div class="insg-alert insg-alert--error" role="alert" style="margin: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06); flex-direction: column; align-items: flex-start;">
                     <div style="font-weight: bold; margin-bottom: 0.35rem;">Veuillez corriger les erreurs ci-dessous :</div>
                     <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.875rem;">
                         @foreach($errors->all() as $error)
@@ -184,6 +198,9 @@
         </footer>
     </div>
 
+    @auth
+        <script src="{{ asset('assets/js/admin-navigation.js') }}?v={{ filemtime(public_path('assets/js/admin-navigation.js')) }}" defer></script>
+    @endauth
     @stack('admin-scripts')
 </body>
 </html>

@@ -12,7 +12,7 @@ class SlideController extends Controller
 
     public function index()
     {
-        $slides = Slide::orderBy('order')->orderByDesc('id')->get();
+        $slides = Slide::orderBy('order')->orderByDesc('id')->paginate(10)->withQueryString();
         return view('admin.slides.index', compact('slides'));
     }
 

@@ -13,7 +13,7 @@ class PartenaireController extends Controller
 
     public function index()
     {
-        $partenaires = Partenaire::orderBy('order')->orderBy('name')->get();
+        $partenaires = Partenaire::orderBy('order')->orderBy('name')->orderBy('id')->paginate(10)->withQueryString();
         return view('admin.partenaires.index', compact('partenaires'));
     }
 

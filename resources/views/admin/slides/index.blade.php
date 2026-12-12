@@ -23,7 +23,7 @@
 
     <div class="insg-card">
         <div class="insg-card-header">
-            <h2 class="insg-card-title">Liste des Slides ({{ $slides->count() }})</h2>
+            <h2 class="insg-card-title">Liste des Slides ({{ $slides->total() }})</h2>
         </div>
         <div class="insg-table-wrapper">
             <table class="insg-table">
@@ -98,6 +98,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $slides->onEachSide(1)->links('vendor.pagination.admin') }}
     </div>
 @endsection
 

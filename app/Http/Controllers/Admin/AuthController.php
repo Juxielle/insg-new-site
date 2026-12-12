@@ -36,7 +36,7 @@ class AuthController extends Controller
 
         $remember = $request->boolean('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
+        if (Auth::attempt($credentials + ['is_admin' => true], $remember)) {
             $request->session()->regenerate();
 
             return redirect()->intended(route('admin.dashboard'))->with('success', 'Connexion réussie. Bienvenue dans l\'espace d\'administration de l\'INSG.');

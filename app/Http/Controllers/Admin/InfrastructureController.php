@@ -13,7 +13,7 @@ class InfrastructureController extends Controller
 
     public function index()
     {
-        $infrastructures = Infrastructure::orderBy('order')->orderBy('id')->get();
+        $infrastructures = Infrastructure::orderBy('order')->orderBy('id')->paginate(10)->withQueryString();
         return view('admin.infrastructures.index', compact('infrastructures'));
     }
 

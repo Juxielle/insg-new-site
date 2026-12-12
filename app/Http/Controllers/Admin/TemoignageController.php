@@ -12,7 +12,7 @@ class TemoignageController extends Controller
 
     public function index()
     {
-        $temoignages = Temoignage::orderBy('order')->orderByDesc('id')->get();
+        $temoignages = Temoignage::orderBy('order')->orderByDesc('id')->paginate(10)->withQueryString();
         return view('admin.temoignages.index', compact('temoignages'));
     }
 

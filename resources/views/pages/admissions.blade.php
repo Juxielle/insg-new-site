@@ -10,6 +10,7 @@
         <div id="contenu-encadres">
             <div id="avec_nav_avec_encadres" class="contenu" role="main">
                 <h1>Admissions &amp; Inscriptions 2026-2027</h1>
+                <p><a class="button" href="{{ route('candidature.create') }}">Déposer une candidature</a></p>
 
                 <div class="ligne_1"><div class="colonne_1">
                     <div class="colonne_deco"><div class="paragraphe--0"><div class="paragraphe__contenu--0 toolbox">

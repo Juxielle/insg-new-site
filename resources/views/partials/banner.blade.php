@@ -8,7 +8,7 @@
         $rubric = 'incubateur';
     } elseif (Route::is('about') || in_array($currentPath, ['a-propos', 'histoire', 'gouvernance', 'organisation', 'chiffres-cles', 'grands-projets', 'fondation', 'textes-statutaires', 'conseils', 'arretes', 'equipe-presidentielle'])) {
         $rubric = 'institut';
-    } elseif (Route::is('formations.*', 'admissions', 'concours.*') || in_array($currentPath, ['formations', 'admissions', 'candidater-et-s-inscrire', 'alternance', 'orientation-insertion-professionnelle'])) {
+    } elseif (Route::is('formations.*', 'admissions', 'candidature.*', 'concours.*') || in_array($currentPath, ['formations', 'admissions', 'candidater-et-s-inscrire', 'alternance', 'orientation-insertion-professionnelle'])) {
         $rubric = 'formations';
     } elseif (Route::is('campus') || Route::is('vie-associative') || in_array($currentPath, ['campus', 'vie-associative', 'culture-1', 'sport-1', 'sante-social', 'restauration', 'transports', 'logement'])) {
         $rubric = 'campus';

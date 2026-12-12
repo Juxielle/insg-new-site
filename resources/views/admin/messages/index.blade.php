@@ -101,11 +101,7 @@
             </table>
         </div>
 
-        @if($messages->hasPages())
-            <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--admin-border);">
-                {{ $messages->links() }}
-            </div>
-        @endif
+        {{ $messages->onEachSide(1)->links('vendor.pagination.admin') }}
     </div>
 @endsection
 

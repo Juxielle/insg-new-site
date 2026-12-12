@@ -23,7 +23,7 @@
 
     <div class="insg-card">
         <div class="insg-card-header">
-            <h2 class="insg-card-title">Membres de la Gouvernance ({{ $membres->count() }})</h2>
+            <h2 class="insg-card-title">Membres de la Gouvernance ({{ $membres->total() }})</h2>
         </div>
         <div class="insg-table-wrapper">
             <table class="insg-table">
@@ -96,6 +96,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $membres->onEachSide(1)->links('vendor.pagination.admin') }}
     </div>
 @endsection
 
