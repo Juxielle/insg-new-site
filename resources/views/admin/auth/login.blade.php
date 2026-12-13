@@ -147,6 +147,9 @@
         }
 
         .login-remember input[type="checkbox"] {
+            position: static;
+            flex: 0 0 16px;
+            margin: 0;
             width: 16px;
             height: 16px;
             accent-color: #1f234b;
