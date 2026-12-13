@@ -178,25 +178,6 @@
             transform: scale(0.99);
         }
 
-        .login-hint {
-            margin-top: 1.15rem;
-            padding: 0.65rem 0.85rem;
-            background: #f8fafc;
-            border-left: 3px solid #0091B5;
-            border-radius: 4px;
-            font-size: 0.775rem;
-            color: #475569;
-            line-height: 1.45;
-        }
-
-        .login-hint code {
-            background: #e2e8f0;
-            padding: 1px 5px;
-            border-radius: 3px;
-            font-weight: 600;
-            color: #1e293b;
-        }
-
         .login-footer-links {
             text-align: center;
             margin-top: 1rem;
@@ -275,19 +256,19 @@
                     <label class="login-label" for="email">
                         Adresse email <span class="required">*</span>
                     </label>
-                    <input type="email" id="email" name="email" value="{{ old('email', 'admin@insg-gabon.ga') }}" required autofocus class="login-input {{ $errors->has('email') ? 'has-error' : '' }}" placeholder="admin@insg-gabon.ga" />
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" class="login-input {{ $errors->has('email') ? 'has-error' : '' }}" />
                 </div>
 
                 <div class="login-form-group">
                     <label class="login-label" for="password">
                         Mot de passe <span class="required">*</span>
                     </label>
-                    <input type="password" id="password" name="password" required value="password" class="login-input {{ $errors->has('password') ? 'has-error' : '' }}" placeholder="••••••••" />
+                    <input type="password" id="password" name="password" required autocomplete="current-password" class="login-input {{ $errors->has('password') ? 'has-error' : '' }}" />
                 </div>
 
                 <div class="login-options">
                     <label class="login-remember">
-                        <input type="checkbox" name="remember" value="1" checked />
+                        <input type="checkbox" name="remember" value="1" />
                         <span>Se souvenir de moi</span>
                     </label>
                 </div>
@@ -297,11 +278,6 @@
                     <span>Se connecter</span>
                 </button>
             </form>
-
-            <div class="login-hint">
-                <strong>Identifiants de démonstration :</strong><br>
-                Email : <code>admin@insg-gabon.ga</code> &bull; Mot de passe : <code>password</code>
-            </div>
 
             <div class="login-footer-links">
                 <a href="{{ route('home') }}">

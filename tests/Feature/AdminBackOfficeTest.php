@@ -43,6 +43,9 @@ class AdminBackOfficeTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Administration INSG');
         $response->assertSee('Se connecter');
+        $response->assertSee('name="email" value=""', false);
+        $response->assertDontSee('admin@insg-gabon.ga');
+        $response->assertDontSee('value="password"', false);
     }
 
     public function test_login_fails_with_invalid_credentials(): void
