@@ -50,8 +50,9 @@
 
 .insg-home-social {
     position: absolute;
-    right: 1.5rem;
-    bottom: 2rem;
+    left: 50%;
+    bottom: -32px;
+    transform: translateX(-50%);
     z-index: 11;
     box-sizing: border-box;
     width: max-content;
@@ -118,11 +119,8 @@
 }
 
 @media screen and (max-width: 860px) {
-    .insg-home-social {
-        right: auto;
-        left: 50%;
-        bottom: 3rem;
-        transform: translateX(-50%);
+    .carousellyon3Card_wrapper:has(.insg-home-social) .carousel-dots-container {
+        bottom: 3.5rem !important;
     }
 
     .ficheaccueil .carousellyon3Card_wrapper:has(.insg-home-social) .item_content {
@@ -2325,6 +2323,10 @@ body.site_secondaire .banniere__titre_site {
     overflow: hidden !important;
     background: #111428 !important;
     border-bottom: 0.5em solid var(--uas-couleur-principale) !important;
+}
+
+.ficheaccueil .carousellyon3Card:has(.insg-home-social) {
+    overflow: visible !important;
 }
 
 .ficheaccueil #page_deco {
